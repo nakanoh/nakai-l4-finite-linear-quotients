@@ -1,0 +1,472 @@
+version: "v0.4"
+project:
+  name: Finite linear quotients and the Nakai filtration
+  description: Selected core results on differential order, invariant symbols, reflection reduction,
+    rigidity and the binary dihedral family.
+  authors: ["Hirofumi Nakano"]
+  responsible_maintainers: ["Hirofumi Nakano"]
+  license: Apache-2.0
+  repository: https://github.com/nakanoh/nakai-l4-finite-linear-quotients
+repository:
+  role: substantive-development
+  url: https://github.com/nakanoh/nakai-l4-finite-linear-quotients
+sources:
+- title: Nakai finite linear quotients, L4 proof manuscript
+  type: manuscript
+  id: sha256:198bf57c76719ad35a3d3f9a4a7ce385b216bcff7b7e130028b5cbd9fdb2fbb6
+  location: proof.md, selected results from sections 0 through 8
+  relationship: formalizes
+  note: See README for exact restrictions and hypotheses.
+- title: The Nakai conjecture on rings of differential operators
+  type: Lean conjecture statement
+  id: https://github.com/google-deepmind/formal-conjectures/blob/d3dbc6f0a6e87ee69238d653b045db30ca5a6c63/FormalConjectures/Wikipedia/NakaiConjecture.lean
+  commit: d3dbc6f0a6e87ee69238d653b045db30ca5a6c63
+  blob: 70462a12a75875c1e41a66528929647f09dd4368
+  path: FormalConjectures/Wikipedia/NakaiConjecture.lean
+  sha256: 8cdd2bb1b038738229cde1db94502de6f2fb8663f53f41ce0ecc14f4ce3adc39
+  license: Apache-2.0
+  relationship: background
+  location: Lines 55–69 and 150–154
+  note: The order recursion and generation predicate are generalized to arbitrary commutative base rings.
+automation:
+  methods:
+  - method: agent
+    framework: Codex
+    tool_setup: Lean 4.36.0, Mathlib v4.36.0, Python and GitHub Actions.
+review:
+  status: self-assessed
+  notes: Automated verification of the indicated Lean statements. Human review of fidelity remains open.
+formalization:
+  language: Lean 4
+  toolchain: leanprover/lean4:v4.36.0
+  mathlib: v4.36.0
+  comparator_targets:
+  - Nakai.Verified.order_agrees
+  - Nakai.Verified.order_one_iff
+  - Nakai.Verified.low_obstruction
+  - Nakai.Verified.generated_iff_vanishing
+  - Nakai.Verified.product_order
+  - Nakai.Verified.generated_finite_order
+  - Nakai.Verified.order_iff_iter_delta
+  - Nakai.Verified.symbol_symmetry
+  - Nakai.Verified.symbol_vanish_iff
+  - Nakai.Verified.symbol_is_derivation
+  - Nakai.Verified.obstruction_symbol_quotient
+  - Nakai.Verified.defect_dim
+  - Nakai.Verified.positive_iff_nontrivial
+  - Nakai.Verified.first_b
+  - Nakai.Verified.image_productSpace
+  - Nakai.Verified.fiber_dim
+  - Nakai.Verified.fixed_surjective
+  - Nakai.Verified.fixed_kernel
+  - Nakai.Verified.fixed_fiber_dim
+  - Nakai.Verified.iterated_commutator
+  - Nakai.Verified.raise_injective
+  - Nakai.Verified.split
+  - Nakai.Verified.threshold
+  - Nakai.Verified.irreducible_square
+  - Nakai.Verified.diagonal_bound
+  - Nakai.Verified.first_diagonal_departure
+  - Nakai.Verified.scalar_iff_no_intermediate
+  - Nakai.Verified.least_invariant_iff_scalar
+  - Nakai.Verified.moving_rigidity
+  - Nakai.Verified.scalar_gap_iff
+  - Nakai.Verified.relations_forms
+  - Nakai.Verified.determinants_forms
+  - Nakai.Verified.group_normal
+  - Nakai.Verified.group_card
+  - Nakai.Verified.group_free
+  - Nakai.Verified.noncommuting_generators
+  - Nakai.Verified.forms_invariant
+  - Nakai.Verified.dual_pairing
+  - Nakai.Verified.span_standard_forms
+  - Nakai.Verified.scalar_pairs
+  - Nakai.Verified.field_pairs
+  - Nakai.Verified.eliminate
+  - Nakai.Verified.specialize_num
+  - Nakai.Verified.specialize_den
+  - Nakai.Verified.specialize_corr
+  - Nakai.Verified.rational_eq
+  - Nakai.Verified.rational_unique
+  - Nakai.Verified.specialize
+  - Nakai.Verified.first_difference
+  - Nakai.Verified.residue_formula
+  - Nakai.Verified.seed_eq
+  - Nakai.Verified.onset
+  - Nakai.Verified.uniform_den
+  - Nakai.Verified.numerator_degree
+  - Nakai.Verified.third_difference
+  - Nakai.Verified.cubic
+  - Nakai.Verified.realized_iff
+  - Nakai.Verified.residual_trivial_iff
+  - Nakai.Verified.residual_faithful
+  - Nakai.Verified.lift_reflection
+  - Nakai.Verified.orbit_separator
+  - Nakai.Verified.remove_reflections
+  - Nakai.Verified.invariant_scalars_iff
+  - Nakai.Verified.invariant_symbols_iff
+  - Nakai.Verified.symbolAlgebra_eq_generated
+  - Nakai.Verified.symbolAlgebra_span
+  - Nakai.Verified.scalar_components
+  - Nakai.Verified.minimal_step
+  - Nakai.Verified.quaternion
+  - Nakai.Verified.least_cubic_step
+  - Nakai.Verified.cancel_nonzero
+  - Nakai.Verified.hilbert_specialization
+  - Nakai.Verified.all_lengths
+  - Nakai.Verified.separate
+  - Nakai.Verified.generated_diagonal
+  - Nakai.Verified.no_gap_irreducible
+  - Nakai.Verified.powers_choose
+  - Nakai.Verified.gap_free_bound
+  - Nakai.Verified.irreducible_first_gap
+  - Nakai.Verified.summand_gap
+  - Nakai.Verified.summand_first_gap
+  - Nakai.Verified.constituent_bound
+  - Nakai.Verified.first_gap_bounds
+status:
+  scope: SELF-CONTAINED / EXPLICIT for the core statements. Conditional applications are identified
+    in README.md.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Quot.sound
+  - Classical.choice
+  main_results:
+  - declaration: Nakai.Verified.order_agrees
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.order_one_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.low_obstruction
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.generated_iff_vanishing
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.product_order
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.generated_finite_order
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.order_iff_iter_delta
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_symmetry
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_vanish_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_is_derivation
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.obstruction_symbol_quotient
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.defect_dim
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.positive_iff_nontrivial
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.first_b
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.image_productSpace
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fiber_dim
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_surjective
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_kernel
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_fiber_dim
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.iterated_commutator
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.raise_injective
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.split
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.threshold
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.irreducible_square
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.diagonal_bound
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.first_diagonal_departure
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.scalar_iff_no_intermediate
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.least_invariant_iff_scalar
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.moving_rigidity
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.scalar_gap_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.relations_forms
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.determinants_forms
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.group_normal
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.group_card
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.group_free
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.noncommuting_generators
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.forms_invariant
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.dual_pairing
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.span_standard_forms
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.scalar_pairs
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.field_pairs
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.eliminate
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.specialize_num
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.specialize_den
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.specialize_corr
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.rational_eq
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.rational_unique
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.specialize
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.first_difference
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.residue_formula
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.seed_eq
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.onset
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.uniform_den
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.numerator_degree
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.third_difference
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.cubic
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.realized_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.residual_trivial_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.residual_faithful
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.lift_reflection
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.orbit_separator
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.remove_reflections
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.invariant_scalars_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.invariant_symbols_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbolAlgebra_eq_generated
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbolAlgebra_span
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.scalar_components
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.minimal_step
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.quaternion
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.least_cubic_step
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.cancel_nonzero
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.hilbert_specialization
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.all_lengths
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.separate
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.generated_diagonal
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.no_gap_irreducible
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.powers_choose
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.gap_free_bound
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.irreducible_first_gap
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.summand_gap
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.summand_first_gap
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.constituent_bound
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.first_gap_bounds
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+fidelity:
+  divergences: This does not establish the full finite-quotient theorem, regularity criterion, or the
+    identification of the actual operator quotient with the binary dihedral Hilbert formula. The specializations
+    use explicit hypotheses.

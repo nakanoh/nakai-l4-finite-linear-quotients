@@ -1,0 +1,71 @@
+name = "nakailfour"
+version = "1.0.0"
+defaultTargets = ["Challenge", "Solution", "Audit"]
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.36.0"
+
+[[lean_lib]]
+name = "Audit"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "Coefficients"
+
+[[lean_lib]]
+name = "Elimination"
+
+[[lean_lib]]
+name = "Euler"
+
+[[lean_lib]]
+name = "Fiber"
+
+[[lean_lib]]
+name = "Generators"
+
+[[lean_lib]]
+name = "GeneratorsInvariant"
+
+[[lean_lib]]
+name = "GeneratorsSpan"
+
+[[lean_lib]]
+name = "Hilbert"
+
+[[lean_lib]]
+name = "Lengths"
+
+[[lean_lib]]
+name = "Minimal"
+
+[[lean_lib]]
+name = "Operators"
+
+[[lean_lib]]
+name = "Period"
+
+[[lean_lib]]
+name = "Quasi"
+
+[[lean_lib]]
+name = "Rigidity"
+
+[[lean_lib]]
+name = "RigidityBridge"
+
+[[lean_lib]]
+name = "RigidityOrbit"
+
+[[lean_lib]]
+name = "RigiditySymbols"
+
+[[lean_lib]]
+name = "Solution"
+
+[[lean_lib]]
+name = "Stabilizers"
