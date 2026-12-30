@@ -1,4 +1,7 @@
 module
+public import Descent
+public import Coinvariant
+public import SymbolLength
 public import Operators
 public import Fiber
 public import Euler
@@ -699,5 +702,255 @@ theorem first_gap_bounds :
                         (Module.finrank k W + δ - 2).choose (Module.finrank k W - 1) ^ 2 ≤ Fintype.card G - 1 ∧
                           δ ≤ (Fintype.card G - 1).sqrt :=
   @Nakai.Rigidity.first_gap_bounds
+
+theorem deriv_word_symbol :
+  ∀ {K : Type u_1} {R : Type u_2} [_inst : CommRing K] [_inst_1 : CommRing R] [_inst_2 : Algebra K R] (l : List (Derivation K R R)) (r : R), Nakai.topSymbol
+    (Nakai.derivWord l) (List.replicate l.length r) = ↑l.length.factorial * (List.map (fun d => d r) l).prod :=
+  @Nakai.deriv_word_symbol
+
+theorem diagonal_kernel :
+  ∀ {K : Type u_1} {R : Type u_2} [_inst : CommRing K] [_inst_1 : CommRing R] [_inst_2 : Algebra K R] [IsDomain R] [CharZero R] {P : Module.End K R} {i : ℕ},
+    P ∈ Nakai.diffOrder K R i → ((∀ (r : R), Nakai.topSymbol P (List.replicate i r) = 0) ↔ P ∈ Nakai.lowerOrder K R i) :=
+  @Nakai.diagonal_kernel
+
+theorem cancellation :
+  ∀ {K : Type u_1} {R : Type u_2} [_inst : CommRing K] [_inst_1 : CommRing R] [_inst_2 : Algebra K R] {A : Type u_3} [_inst_3 : CommRing A] [_inst_4 :
+    Algebra R A] [_inst_5 : Algebra K A] (N : Nakai.NormalOrder K R A) [IsDomain R] [CharZero R] (ev : R → A →ₐ[R] R), (∀ (r : R) (d : Derivation K R R), (ev
+    r) (N.field d) = d r) → (∀ (a : A), (∀ (r : R), (ev r) a = 0) → a = 0) → ∀ (j : ℕ), Nakai.generatedSpace K R ⊓ Nakai.diffOrder K R j = N.bounded j :=
+  @Nakai.NormalOrder.cancellation
+
+theorem gradient_quotient :
+  ∀ {K : Type u_1} {R : Type u_2} [_inst : CommRing K] [_inst_1 : CommRing R] [_inst_2 : Algebra K R] {A : Type u_3} [_inst_3 : CommRing A] [_inst_4 :
+    Algebra R A] [_inst_5 : Algebra K A] (N : Nakai.NormalOrder K R A) [IsDomain R] [CharZero R] (ev : R → A →ₐ[R] R), (∀ (r : R) (d : Derivation K R R), (ev
+    r) (N.field d) = d r) → (∀ (a : A), (∀ (r : R), (ev r) a = 0) → a = 0) → ∀ (j : ℕ) (U : Submodule R A), (∀ a ∈ U, N.op a ∈ Nakai.diffOrder K R j) →
+    N.products j ≤ U → (∀ a ∈ U, ∀ (r : R), Nakai.topSymbol (N.op a) (List.replicate j r) = ↑j.factorial * (ev r) a) → (∀ P ∈ Nakai.diffOrder K R j, ∃ a ∈ U,
+    ∀ (r : R), Nakai.topSymbol P (List.replicate j r) = ↑j.factorial * (ev r) a) → Nonempty (Nakai.Obstruction K R j ≃ₗ[R] Nakai.subQuot U (N.products j)) :=
+  @Nakai.NormalOrder.gradient_quotient
+
+theorem polynomial_generated :
+  ∀ (F : Type u_1) (σ : Type u_2) [_inst : Field F] [CharZero F] [Fintype σ], Nakai.IsDiffOpsGeneratedByDerivations F (MvPolynomial σ F) :=
+  @Nakai.polynomial_generated
+
+theorem polynomial_obstruction :
+  ∀ (F : Type u_1) (σ : Type u_2) [_inst : Field F] [CharZero F] [Fintype σ] (j : ℕ), Subsingleton (Nakai.Obstruction F (MvPolynomial σ F) j) :=
+  @Nakai.polynomial_obstruction
+
+theorem evalGradient_injective :
+  ∀ (F : Type u_1) (σ : Type u_2) [_inst : Field F] [CharZero F] [Fintype σ], Function.Injective ⇑(Nakai.evalGradient F σ) :=
+  @Nakai.evalGradient_injective
+
+theorem polynomial_symbols :
+  ∀ (F : Type u_1) (σ : Type u_2) [_inst : Field F] [CharZero F] [Fintype σ] (j : ℕ), Nonempty (Nakai.subQuot (Nakai.diffOrder F (MvPolynomial σ F) j)
+    (Nakai.lowerOrder F (MvPolynomial σ F) j) ≃ₗ[MvPolynomial σ F] ↥(MvPolynomial.homogeneousSubmodule σ (MvPolynomial σ F) j)) :=
+  @Nakai.polynomial_symbols
+
+theorem fixed_derivation_zero :
+  ∀ {K : Type u_1} {S : Type u_2} {G : Type u_3} [_inst : CommRing K] [_inst_1 : CommRing S] [IsDomain S] [_inst_3 : Algebra K S] [_inst_4 : Group G]
+    [Fintype G] (ρ : G →* S →ₐ[K] S) (D : Derivation K S S), (∀ (a : S), (∀ (g : G), (ρ g) a = a) → D a = 0) → D = 0 :=
+  @Nakai.fixed_derivation_zero
+
+theorem invariant_class_lift :
+  ∀ {K : Type u_1} {S : Type u_2} {G : Type u_3} [_inst : CommRing S] [_inst_1 : Group G] [_inst_2 : Field K] [CharZero K] [_inst_4 : Algebra K S] [Fintype
+    G] (ρ : G →* S →ₐ[K] S) {P : Module.End K S} {j : ℕ}, P ∈ Nakai.diffOrder K S j → (∀ (g : G), (Nakai.conjugateOp ρ g) P - P ∈ Nakai.lowerOrder K S j) → ∃
+    Q ∈ Nakai.diffOrder K S j, Q - P ∈ Nakai.lowerOrder K S j ∧ ∀ (g : G) (a : S), Q ((ρ g) a) = (ρ g) (Q a) :=
+  @Nakai.invariant_class_lift
+
+theorem stabilizer_fiber_dim :
+  ∀ {F : Type u_1} {A : Type u_2} [_inst : Field F] [_inst_1 : CommRing A] [_inst_2 : Algebra F A] {U : Nakai.Pieces F A} {G : Type u_3} [_inst_3 : Group G]
+    (L : Nakai.LocalAction U G) [Fintype G] [CharZero F] (j : ℕ) [FiniteDimensional F (L.atPoint.coinvariantPiece j)], Module.finrank F
+    (L.fixed.reducedDefect L.coeff j) = Module.finrank F (L.atPoint.coinvariantPiece j) - Module.finrank F ↥(L.atPoint.coinvariantProducts j) :=
+  @Nakai.LocalAction.stabilizer_fiber_dim
+
+theorem surjective_onFixed :
+  ∀ {F : Type u_1} {A : Type u_2} [_inst : Field F] [_inst_1 : CommRing A] [_inst_2 : Algebra F A] {U : Nakai.Pieces F A} {G : Type u_3} [_inst_3 : Group G]
+    (L : Nakai.LocalAction U G) [Fintype G] [CharZero F] (j : ℕ), Function.Surjective ⇑(L.onFixed j) :=
+  @Nakai.LocalAction.surjective_onFixed
+
+theorem productClass_eq :
+  ∀ {F : Type u_1} {A : Type u_2} [_inst : Field F] [_inst_1 : CommRing A] [_inst_2 : Algebra F A] {U : Nakai.Pieces F A} {G : Type u_3} [_inst_3 : Group G]
+    (L : Nakai.LocalAction U G) {j : ℕ} {l w : List ↥(U.part 1)} (hl : l.length = j) (hw : w.length = j), List.map (⇑(L.reducePiece 1)) l = List.map
+    (⇑(L.reducePiece 1)) w → L.productClass j l hl = L.productClass j w hw :=
+  @Nakai.LocalAction.productClass_eq
+
+theorem image_classProducts :
+  ∀ {F : Type u_1} {A : Type u_2} [_inst : Field F] [_inst_1 : CommRing A] [_inst_2 : Algebra F A] {U : Nakai.Pieces F A} {G : Type u_3} [_inst_3 : Group G]
+    (L : Nakai.LocalAction U G) [Fintype G] [CharZero F] (j : ℕ), Submodule.map (L.onFixed j) (L.fixed.productSpace j) = L.classProducts j :=
+  @Nakai.LocalAction.image_classProducts
+
+theorem coinvariant_fiber_dim :
+  ∀ {F : Type u_1} {A : Type u_2} [_inst : Field F] [_inst_1 : CommRing A] [_inst_2 : Algebra F A] {U : Nakai.Pieces F A} {G : Type u_3} [_inst_3 : Group G]
+    (L : Nakai.LocalAction U G) [Fintype G] [CharZero F] (j : ℕ) [FiniteDimensional F ↥(L.atPoint.fixedClasses j)], Module.finrank F (L.fixed.reducedDefect
+    L.coeff j) = Module.finrank F ↥(L.atPoint.fixedClasses j) - Module.finrank F ↥(L.atPoint.classProducts j) :=
+  @Nakai.LocalAction.coinvariant_fiber_dim
+
+theorem quadMon_linearIndependent :
+  LinearIndependent ℂ Nakai.Dic.quadMon :=
+  @Nakai.Dic.quadMon_linearIndependent
+
+theorem standard_independent :
+  ∀ (k : ℕ), 0 < k → LinearIndependent ℂ (Nakai.Dic.standardValue k) :=
+  @Nakai.Dic.standard_independent
+
+theorem standard_finrank :
+  ∀ (k : ℕ), 0 < k → ∀ (s : Finset Nakai.Dic.StandardWord), Module.finrank ℂ ↥(Submodule.span ℂ (Nakai.Dic.standardValue k '' ↑s)) = s.card :=
+  @Nakai.Dic.standard_finrank
+
+theorem standard_slice :
+  ∀ (k : ℕ), 0 < k → ∀ (ζ : ℂˣ), orderOf ζ = 2 * k → ∀ (i j : ℕ), Module.finrank ℂ ↥(Subalgebra.toSubmodule (Nakai.Dic.symbolAlgebra ζ) ⊓
+    Nakai.Dic.homogeneous i j) = Nat.card { w // Nakai.Dic.standardDeg k w = (i, j) } :=
+  @Nakai.Dic.standard_slice
+
+theorem orderSymbols_iff :
+  ∀ (ζ : ℂˣ) (j : ℕ) (f : Nakai.Dic.Observable), f ∈ Nakai.Dic.orderSymbols ζ j ↔ f ∈ Nakai.Dic.covectorDegree j ∧ Nakai.Dic.invariant ζ f :=
+  @Nakai.Dic.orderSymbols_iff
+
+theorem invariant_trace :
+  ∀ (k : ℕ), 0 < k → ∀ (ζ : ℂˣ), orderOf ζ = 2 * k → ∀ (i j : ℕ), 2 * Module.finrank ℂ ↥(Nakai.Dic.invariantPart ζ i j) + Nat.card { a : ℕ × ℕ // (2 * a.1, 2
+    * a.2) = (i, j) ∧ (a.1 + a.2) % 2 = 1 } = Nat.card { w // Nakai.Dic.quadDeg w = (i, j) ∧ Nakai.Dic.balanced k w } + Nat.card { a : ℕ × ℕ // (2 * a.1, 2 *
+    a.2) = (i, j) ∧ (a.1 + a.2) % 2 = 0 } :=
+  @Nakai.Dic.invariant_trace
+
+theorem standardCount :
+  ∀ (k : ℕ), 2 ≤ k → Nakai.Count.H (Nakai.Dic.standardDeg k) * ((1 - Nakai.Count.x ^ (2 * k)) * (1 - Nakai.Count.x ^ 4) * (1 - Nakai.Count.x ^ (2 * k - 1) *
+    Nakai.Count.y) * (1 - Nakai.Count.x ^ 3 * Nakai.Count.y) * (1 - Nakai.Count.x * Nakai.Count.y)) = Nakai.Series.normalNum Nakai.Count.x Nakai.Count.y
+    (Nakai.Count.x ^ (2 * k)) :=
+  @Nakai.Count.standardCount
+
+theorem L_identity :
+  ∀ {d : ℕ}, 0 < d → ∀ (v w : Nakai.Count.Deg), 0 < v.1 + v.2 → 0 < w.1 + w.2 → Nakai.Count.L d v w * ((1 - Nakai.Count.weight v * Nakai.Count.weight w) * (1
+    - Nakai.Count.weight v ^ d) * (1 - Nakai.Count.weight w ^ d)) = 1 - (Nakai.Count.weight v * Nakai.Count.weight w) ^ d :=
+  @Nakai.Count.L_identity
+
+theorem diagonal_sum :
+  ∀ (k : ℕ), (Nakai.Count.x - Nakai.Count.y) ^ 2 * Nakai.Count.diagonalCount k = Nakai.Count.x ^ 2 * Nakai.Count.L (2 * k) Nakai.Count.ex Nakai.Count.ex - 2
+    * Nakai.Count.x * Nakai.Count.y * Nakai.Count.L (2 * k) Nakai.Count.ex Nakai.Count.ey + Nakai.Count.y ^ 2 * Nakai.Count.L (2 * k) Nakai.Count.ey
+    Nakai.Count.ey :=
+  @Nakai.Count.diagonal_sum
+
+theorem anti_trace :
+  ∀ (k : ℕ), 0 < k → ∀ (ζ : ℂˣ), orderOf ζ = 2 * k → (2 * Nakai.Count.invSeries ζ - Nakai.Count.diagonalCount k) * ((1 + Nakai.Count.x ^ 2) * (1 +
+    Nakai.Count.y ^ 2)) = 1 :=
+  @Nakai.Count.anti_trace
+
+theorem polynomial_identity :
+  ∀ {k : ℕ}, 2 ≤ k → Nakai.Series.HilbertIdentity k (Nakai.Series.polynomialGap k) :=
+  @Nakai.Series.polynomial_identity
+
+theorem unique_hilbert :
+  ∀ {k : ℕ}, 2 ≤ k → ∀ (Q : Nakai.Series.BiSeries), Nakai.Series.HilbertIdentity k Q ↔ Q = Nakai.Series.polynomialGap k :=
+  @Nakai.Series.unique_hilbert
+
+theorem symbol_bidegrees :
+  ∀ (k : ℕ), 2 ≤ k → ∀ (ζ : ℂˣ), orderOf ζ = 2 * k → ∀ (i j : ℕ), ((PowerSeries.coeff j) (Nakai.Series.polynomialGap k)).coeff i = ↑(Module.finrank ℂ
+    ↥(Nakai.Dic.invariantPart ζ i j)) - ↑(Module.finrank ℂ ↥(Subalgebra.toSubmodule (Nakai.Dic.symbolAlgebra ζ) ⊓ Nakai.Dic.homogeneous i j)) :=
+  @Nakai.Count.symbol_bidegrees
+
+theorem symbolHilbert_coeff :
+  ∀ (k : ℕ) (hk : 2 ≤ k) (ζ : ℂˣ) (hζ : orderOf ζ = 2 * k) (i j : ℕ), ((PowerSeries.coeff j) (Nakai.Count.symbolHilbert k hk ζ hζ)).coeff i =
+    ↑(Module.finrank ℂ ↥(Nakai.Dic.block ζ j i)) :=
+  @Nakai.Count.symbolHilbert_coeff
+
+theorem symbol_identity :
+  ∀ (k : ℕ) (hk : 2 ≤ k) (ζ : ℂˣ) (hζ : orderOf ζ = 2 * k), Nakai.Series.HilbertIdentity k (Nakai.Count.symbolHilbert k hk ζ hζ) :=
+  @Nakai.Count.symbol_identity
+
+theorem symbol_length :
+  ∀ (k : ℕ), 2 ≤ k → ∀ (ζ : ℂˣ), orderOf ζ = 2 * k → ∀ (j : ℕ), FiniteDimensional ℂ (Nakai.Dic.SymbolQuotient ζ j) ∧ ↑(Module.finrank ℂ
+    (Nakai.Dic.SymbolQuotient ζ j)) = Nakai.Series.lengthCoeff k j :=
+  @Nakai.Count.symbol_length
+
+theorem symbol_rational :
+  ∀ (k : ℕ), 2 ≤ k → ∀ (ζ : ℂˣ), orderOf ζ = 2 * k → (PowerSeries.mk fun j => (Module.finrank ℂ (Nakai.Dic.SymbolQuotient ζ j) : ℚ)) = Nakai.Series.base -
+    PowerSeries.X ^ (2 * k + 1) * Nakai.Series.kernelSeries k :=
+  @Nakai.Count.symbol_rational
+
+theorem symbol_first_difference :
+  ∀ (k l : ℕ), 2 ≤ k → k < l → ∀ (ζ η : ℂˣ), orderOf ζ = 2 * k → orderOf η = 2 * l → (∀ j ≤ 2 * k, Module.finrank ℂ (Nakai.Dic.SymbolQuotient ζ j) =
+    Module.finrank ℂ (Nakai.Dic.SymbolQuotient η j)) ∧ Module.finrank ℂ (Nakai.Dic.SymbolQuotient η (2 * k + 1)) = Module.finrank ℂ (Nakai.Dic.SymbolQuotient
+    ζ (2 * k + 1)) + 1 :=
+  @Nakai.Count.symbol_first_difference
+
+theorem symbol_onset :
+  ∀ (k : ℕ), 2 ≤ k → ∀ (ζ : ℂˣ), orderOf ζ = 2 * k → ∀ (j : ℕ), Nontrivial (Nakai.Dic.SymbolQuotient ζ j) ↔ 2 ≤ j :=
+  @Nakai.Count.symbol_onset
+
+theorem symbol_period :
+  ∀ (k : ℕ), 2 ≤ k → ∀ (ζ : ℂˣ), orderOf ζ = 2 * k → IsLeast {L | 0 < L ∧ Nakai.Count.SymbolStep ζ L} (Nat.lcm 4 (2 * k)) :=
+  @Nakai.Count.symbol_period
+
+theorem symbol_cubic :
+  ∀ (k : ℕ), 2 ≤ k → ∀ (ζ : ℂˣ), orderOf ζ = 2 * k → ∀ (r : ℕ), let L := Nat.lcm 4 (2 * k); ∃ b c d : ℚ, ∀ (n : ℕ), (Module.finrank ℂ
+    (Nakai.Dic.SymbolQuotient ζ (r + n * L)) : ℚ) = (8 * ↑k - 1) / (24 * ↑k) * ↑L ^ 3 * ↑n ^ 3 + b * ↑n ^ 2 + c * ↑n + d :=
+  @Nakai.Count.symbol_cubic
+
+theorem symbolSubstitution_fixed_iff :
+  ∀ {G : Type u_1} [_inst : Group G] {F : Type u_2} {σ : Type u_3} [_inst_1 : Field F] [_inst_2 : Fintype σ] (ρ : G →* MvPolynomial σ F →ₐ[F] MvPolynomial σ
+    F) [CharZero F] (p : MvPolynomial σ (MvPolynomial σ F)), (∀ (g : G), (Nakai.symbolSubstitution ρ g) p = p) ↔ ∀ (g : G) (r : MvPolynomial σ F),
+    (Nakai.evalGradient F σ) p ((ρ g) r) = (ρ g) ((Nakai.evalGradient F σ) p r) :=
+  @Nakai.symbolSubstitution_fixed_iff
+
+theorem fixed_polynomial_lift :
+  ∀ {G : Type u_1} [_inst : Group G] {F : Type u_2} {σ : Type u_3} [_inst_1 : Field F] [_inst_2 : Fintype σ] (ρ : G →* MvPolynomial σ F →ₐ[F] MvPolynomial σ
+    F) [CharZero F] [Fintype G] {j : ℕ} {p : MvPolynomial σ (MvPolynomial σ F)}, p ∈ MvPolynomial.homogeneousSubmodule σ (MvPolynomial σ F) j → (∀ (g : G),
+    (Nakai.symbolSubstitution ρ g) p = p) → ∃ P ∈ Nakai.diffOrder F (MvPolynomial σ F) j, (Nakai.diagonalMap F (MvPolynomial σ F) j) P = (Nakai.evalGradient
+    F σ) p ∧ ∀ (g : G) (r : MvPolynomial σ F), P ((ρ g) r) = (ρ g) (P r) :=
+  @Nakai.fixed_polynomial_lift
+
+theorem fixed_detects :
+  ∀ {G : Type u_1} {S : Type u_2} [_inst : Group G] [Fintype G] [_inst_2 : CommRing S] [IsDomain S] {K : Type u_3} [_inst_4 : CommRing K] [_inst_5 : Algebra
+    K S] (ρ : G →* S →ₐ[K] S), Nakai.DetectsDerivations (Nakai.fixedRing ρ).val :=
+  @Nakai.fixed_detects
+
+theorem fixed_strict :
+  ∀ {G : Type u_1} {S : Type u_2} [_inst : Group G] [Fintype G] [_inst_2 : CommRing S] [IsDomain S] {K : Type u_3} [_inst_4 : CommRing K] [_inst_5 : Algebra
+    K S] (ρ : G →* S →ₐ[K] S) {P : Module.End K S} {Q : Module.End K ↥(Nakai.fixedRing ρ)} {m : ℕ}, P ∈ Nakai.diffOrder K S m → (∀ (a : ↥(Nakai.fixedRing
+    ρ)), P ↑a = ↑(Q a)) → ∀ (j : ℕ), P ∈ Nakai.diffOrder K S j ↔ Q ∈ Nakai.diffOrder K (↥(Nakai.fixedRing ρ)) j :=
+  @Nakai.fixed_strict
+
+theorem fixed_unique :
+  ∀ {G : Type u_1} {S : Type u_2} [_inst : Group G] [Fintype G] [_inst_2 : CommRing S] [IsDomain S] {K : Type u_3} [_inst_4 : CommRing K] [_inst_5 : Algebra
+    K S] (ρ : G →* S →ₐ[K] S) {P P' : Module.End K S} {Q : Module.End K ↥(Nakai.fixedRing ρ)} {m n : ℕ}, P ∈ Nakai.diffOrder K S m → P' ∈ Nakai.diffOrder K S
+    n → (∀ (a : ↥(Nakai.fixedRing ρ)), P ↑a = ↑(Q a)) → (∀ (a : ↥(Nakai.fixedRing ρ)), P' ↑a = ↑(Q a)) → P = P' :=
+  @Nakai.fixed_unique
+
+theorem fixed_commutes :
+  ∀ {G : Type u_1} {S : Type u_2} [_inst : Group G] [Fintype G] [_inst_2 : CommRing S] [IsDomain S] {K : Type u_3} [_inst_4 : CommRing K] [_inst_5 : Algebra
+    K S] (ρ : G →* S →ₐ[K] S) {P : Module.End K S} {Q : Module.End K ↥(Nakai.fixedRing ρ)} {m : ℕ}, P ∈ Nakai.diffOrder K S m → (∀ (a : ↥(Nakai.fixedRing
+    ρ)), P ↑a = ↑(Q a)) → ∀ (g : G) (a : S), P ((ρ g) a) = (ρ g) (P a) :=
+  @Nakai.fixed_commutes
+
+theorem polynomial_descent :
+  ∀ {G : Type u_1} [_inst : Group G] [Fintype G] {F : Type u_2} {σ : Type u_3} [_inst_2 : Field F] [CharZero F] [Fintype σ] (act : G →* MvPolynomial σ F
+    →ₐ[F] MvPolynomial σ F) {j : ℕ} {p : MvPolynomial σ (MvPolynomial σ F)}, p ∈ MvPolynomial.homogeneousSubmodule σ (MvPolynomial σ F) j →
+    Nakai.EquivariantGradient act p → ∃ P ∈ Nakai.diffOrder F (MvPolynomial σ F) j, (Nakai.diagonalMap F (MvPolynomial σ F) j) P = (Nakai.evalGradient F σ) p
+    ∧ ∃ Q ∈ Nakai.diffOrder F (↥(Nakai.fixedRing act)) j, Nakai.Restricts (Nakai.fixedRing act).val P Q :=
+  @Nakai.polynomial_descent
+
+theorem fixed_gradient_injective :
+  ∀ {G : Type u_1} [_inst : Group G] [Fintype G] {F : Type u_2} {σ : Type u_3} [_inst_2 : Field F] [CharZero F] [Fintype σ] (act : G →* MvPolynomial σ F
+    →ₐ[F] MvPolynomial σ F) {j : ℕ} {p q : MvPolynomial σ (MvPolynomial σ F)}, p ∈ MvPolynomial.homogeneousSubmodule σ (MvPolynomial σ F) j → q ∈
+    MvPolynomial.homogeneousSubmodule σ (MvPolynomial σ F) j → Nakai.EquivariantGradient act p → Nakai.EquivariantGradient act q → (∀ (a : ↥(Nakai.fixedRing
+    act)), (Nakai.evalGradient F σ) p ↑a = (Nakai.evalGradient F σ) q ↑a) → p = q :=
+  @Nakai.fixed_gradient_injective
+
+theorem fixed_principal_iff :
+  ∀ {G : Type u_1} [_inst : Group G] [Fintype G] {F : Type u_2} {σ : Type u_3} [_inst_2 : Field F] [CharZero F] [_inst_4 : Fintype σ] (act : G →*
+    MvPolynomial σ F →ₐ[F] MvPolynomial σ F) {j : ℕ} {D : Module.End F ↥(Nakai.fixedRing act)}, D ∈ Nakai.diffOrder F (↥(Nakai.fixedRing act)) j → ((∃ P ∈
+    Nakai.diffOrder F (MvPolynomial σ F) j, ∃ Q, Nakai.Restricts (Nakai.fixedRing act).val P Q ∧ D - Q ∈ Nakai.lowerOrder F (↥(Nakai.fixedRing act)) j) ↔ ∃!
+    p, p ∈ MvPolynomial.homogeneousSubmodule σ (MvPolynomial σ F) j ∧ (∀ (g : G), (Nakai.symbolSubstitution act g) p = p) ∧ ∀ (a : ↥(Nakai.fixedRing act)),
+    (Nakai.evalGradient F σ) p ↑a = ↑((Nakai.diagonalMap F (↥(Nakai.fixedRing act)) j) D a)) :=
+  @Nakai.fixed_principal_iff
+
+theorem fixed_polynomial_iff :
+  ∀ {G : Type u_1} [_inst : Group G] {F : Type u_2} {σ : Type u_3} [_inst_1 : Field F] [_inst_2 : Fintype σ] (ρ : G →* MvPolynomial σ F →ₐ[F] MvPolynomial σ
+    F) [CharZero F] [Fintype G] {j : ℕ} {p : MvPolynomial σ (MvPolynomial σ F)}, p ∈ MvPolynomial.homogeneousSubmodule σ (MvPolynomial σ F) j → ((∀ (g : G),
+    (Nakai.symbolSubstitution ρ g) p = p) ↔ ∃ P ∈ Nakai.diffOrder F (MvPolynomial σ F) j, (Nakai.diagonalMap F (MvPolynomial σ F) j) P = (Nakai.evalGradient
+    F σ) p ∧ ∀ (g : G) (r : MvPolynomial σ F), P ((ρ g) r) = (ρ g) (P r)) :=
+  @Nakai.fixed_polynomial_iff
+
+theorem coinvariant_fiber :
+  ∀ {F : Type u_1} {A : Type u_2} [_inst : Field F] [_inst_1 : CommRing A] [_inst_2 : Algebra F A] {U : Nakai.Pieces F A} {G : Type u_3} [_inst_3 : Group G]
+    (L : Nakai.LocalAction U G) [Fintype G] [CharZero F] (j : ℕ), Nonempty (L.fixed.reducedDefect L.coeff j ≃ₗ[F] L.atPoint.classDefect j) :=
+  fun {_ _} [_] [_] [_] {_ _} [_] L [_] [_] j => ⟨L.coinvariant_fiber j⟩
 
 end Nakai.Verified

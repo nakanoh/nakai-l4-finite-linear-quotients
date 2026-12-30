@@ -124,6 +124,53 @@ formalization:
   - Nakai.Verified.summand_first_gap
   - Nakai.Verified.constituent_bound
   - Nakai.Verified.first_gap_bounds
+  - Nakai.Verified.deriv_word_symbol
+  - Nakai.Verified.diagonal_kernel
+  - Nakai.Verified.cancellation
+  - Nakai.Verified.gradient_quotient
+  - Nakai.Verified.polynomial_generated
+  - Nakai.Verified.polynomial_obstruction
+  - Nakai.Verified.evalGradient_injective
+  - Nakai.Verified.polynomial_symbols
+  - Nakai.Verified.fixed_derivation_zero
+  - Nakai.Verified.invariant_class_lift
+  - Nakai.Verified.stabilizer_fiber_dim
+  - Nakai.Verified.surjective_onFixed
+  - Nakai.Verified.productClass_eq
+  - Nakai.Verified.image_classProducts
+  - Nakai.Verified.coinvariant_fiber_dim
+  - Nakai.Verified.quadMon_linearIndependent
+  - Nakai.Verified.standard_independent
+  - Nakai.Verified.standard_finrank
+  - Nakai.Verified.standard_slice
+  - Nakai.Verified.orderSymbols_iff
+  - Nakai.Verified.invariant_trace
+  - Nakai.Verified.standardCount
+  - Nakai.Verified.L_identity
+  - Nakai.Verified.diagonal_sum
+  - Nakai.Verified.anti_trace
+  - Nakai.Verified.polynomial_identity
+  - Nakai.Verified.unique_hilbert
+  - Nakai.Verified.symbol_bidegrees
+  - Nakai.Verified.symbolHilbert_coeff
+  - Nakai.Verified.symbol_identity
+  - Nakai.Verified.symbol_length
+  - Nakai.Verified.symbol_rational
+  - Nakai.Verified.symbol_first_difference
+  - Nakai.Verified.symbol_onset
+  - Nakai.Verified.symbol_period
+  - Nakai.Verified.symbol_cubic
+  - Nakai.Verified.symbolSubstitution_fixed_iff
+  - Nakai.Verified.fixed_polynomial_lift
+  - Nakai.Verified.fixed_detects
+  - Nakai.Verified.fixed_strict
+  - Nakai.Verified.fixed_unique
+  - Nakai.Verified.fixed_commutes
+  - Nakai.Verified.polynomial_descent
+  - Nakai.Verified.fixed_gradient_injective
+  - Nakai.Verified.fixed_principal_iff
+  - Nakai.Verified.fixed_polynomial_iff
+  - Nakai.Verified.coinvariant_fiber
 status:
   scope: SELF-CONTAINED / EXPLICIT for the core statements. Conditional applications are identified
     in README.md.
@@ -466,7 +513,197 @@ status:
     file: Solution.lean
     sorry_count: 0
     comparator_config: comparator.json
+  - declaration: Nakai.Verified.deriv_word_symbol
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.diagonal_kernel
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.cancellation
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.gradient_quotient
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.polynomial_generated
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.polynomial_obstruction
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.evalGradient_injective
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.polynomial_symbols
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_derivation_zero
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.invariant_class_lift
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.stabilizer_fiber_dim
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.surjective_onFixed
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.productClass_eq
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.image_classProducts
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.coinvariant_fiber_dim
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.quadMon_linearIndependent
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.standard_independent
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.standard_finrank
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.standard_slice
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.orderSymbols_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.invariant_trace
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.standardCount
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.L_identity
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.diagonal_sum
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.anti_trace
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.polynomial_identity
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.unique_hilbert
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_bidegrees
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbolHilbert_coeff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_identity
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_length
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_rational
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_first_difference
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_onset
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_period
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbol_cubic
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.symbolSubstitution_fixed_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_polynomial_lift
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_detects
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_strict
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_unique
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_commutes
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.polynomial_descent
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_gradient_injective
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_principal_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.fixed_polynomial_iff
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
+  - declaration: Nakai.Verified.coinvariant_fiber
+    file: Solution.lean
+    sorry_count: 0
+    comparator_config: comparator.json
 fidelity:
-  divergences: This does not establish the full finite-quotient theorem, regularity criterion, or the
-    identification of the actual operator quotient with the binary dihedral Hilbert formula. The specializations
-    use explicit hypotheses.
+  divergences: The binary dihedral Hilbert and length formulas are proved for the invariant
+    polynomial symbol quotient. The local calculation uses graded pieces with a point character.
+    Extending every operator on the small quotient, specializing normal order and comparing
+    the stabilizer reduction with the moving normal slice remain open. The full finite-quotient
+    theorem and the regularity criterion are not established.

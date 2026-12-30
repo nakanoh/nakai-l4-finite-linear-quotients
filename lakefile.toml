@@ -8,13 +8,31 @@ scope = "leanprover-community"
 rev = "v4.36.0"
 
 [[lean_lib]]
+name = "AntiTrace"
+
+[[lean_lib]]
 name = "Audit"
+
+[[lean_lib]]
+name = "Averaged"
+
+[[lean_lib]]
+name = "Bigraded"
 
 [[lean_lib]]
 name = "Challenge"
 
 [[lean_lib]]
 name = "Coefficients"
+
+[[lean_lib]]
+name = "Coinvariant"
+
+[[lean_lib]]
+name = "Descent"
+
+[[lean_lib]]
+name = "Diagonal"
 
 [[lean_lib]]
 name = "Elimination"
@@ -38,19 +56,40 @@ name = "GeneratorsSpan"
 name = "Hilbert"
 
 [[lean_lib]]
+name = "Independent"
+
+[[lean_lib]]
 name = "Lengths"
+
+[[lean_lib]]
+name = "LocalFiber"
 
 [[lean_lib]]
 name = "Minimal"
 
 [[lean_lib]]
+name = "OperatorBridge"
+
+[[lean_lib]]
 name = "Operators"
+
+[[lean_lib]]
+name = "OrbitDerivative"
 
 [[lean_lib]]
 name = "Period"
 
 [[lean_lib]]
+name = "PolynomialGap"
+
+[[lean_lib]]
 name = "Quasi"
+
+[[lean_lib]]
+name = "Residue"
+
+[[lean_lib]]
+name = "Restriction"
 
 [[lean_lib]]
 name = "Rigidity"
@@ -69,3 +108,24 @@ name = "Solution"
 
 [[lean_lib]]
 name = "Stabilizers"
+
+[[lean_lib]]
+name = "StandardCount"
+
+[[lean_lib]]
+name = "StandardSlice"
+
+[[lean_lib]]
+name = "SymbolLength"
+
+[[lean_lib]]
+name = "TotalSlice"
+
+[[lean_lib]]
+name = "TraceBasis"
+
+[[lean_lib]]
+name = "TraceCount"
+
+[[lean_lib]]
+name = "TraceDefs"
